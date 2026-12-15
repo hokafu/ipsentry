@@ -1,16 +1,16 @@
 # IPSentry
 
 ```text
-       _.---._
-     ()/ o o \()       ___ ____  ____             _
-       \  w  /        |_ _|  _ \/ ___|  ___ _ __ | |_ _ __ _   _
-      .-`---`-.        | || |_) \___ \ / _ \ '_ \| __| '__| | | |
-     /  (\ /)  \       | ||  __/ ___) |  __/ | | | |_| |  | |_| |
-    |    | |    |     |___|_|   |____/ \___|_| |_|\__|_|   \__, |
-    |           |                                          |___/
-     \         /
-  ____`._____.`____    remote firewall updater
- /     burrow      \
+          .-.
+         (@ @)           ___ ____  ____             _
+          \v/           |_ _|  _ \/ ___|  ___ _ __ | |_ _ __ _   _
+          / \            | || |_) \___ \ / _ \ '_ \| __| '__| | | |
+         /| |\           | ||  __/ ___) |  __/ | | | |_| |  | |_| |
+         '| |'          |___|_|   |____/ \___|_| |_|\__|_|   \__, |
+          | |                                                |___/
+          | |
+         /   \_          remote firewall updater
+  ______/ burrow\~~___
 
  +--------+ check-in +----------+  poll  +--------+    +-----------+
  | beacon | -------> | registry | <----- | keeper | -> |  plugins  |
@@ -25,8 +25,8 @@
 > protocol will change without notice.
 
 A remote firewall updater: hosts with changing IPs check in, and firewalls
-anywhere update themselves. The mascot is a prairie dog, the sentry at the
-burrow entrance.
+anywhere update themselves. The mascot is a meerkat: a meerkat group posts a
+sentinel that stands watch and calls out when something approaches.
 
 - **Beacon** runs on a host with a dynamic IP and checks in on a timer and when
   its IP changes. Check-ins are signed.
