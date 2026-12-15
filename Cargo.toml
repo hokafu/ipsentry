@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/ipsentry-registry", "crates/ipsentry-wire"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/hokafu/ipsentry"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+strip = true
+panic = "abort"

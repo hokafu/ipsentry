@@ -1,0 +1,15 @@
+[package]
+name = "ipsentry-registry"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ipsentry-wire = { path = "../ipsentry-wire" }
+rusqlite = { version = "0.37", features = ["bundled"] }
+thiserror = "2"
+
+[lints]
+workspace = true
