@@ -28,3 +28,11 @@ CREATE TABLE IF NOT EXISTS events (
     ports TEXT,
     at_ms INTEGER NOT NULL
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS keeper_keys (
+    key_id      TEXT PRIMARY KEY,
+    key_hash    BLOB NOT NULL,                    -- SHA-256 of the whole key; the key itself is never stored
+    description TEXT NOT NULL,
+    enabled     INTEGER NOT NULL DEFAULT 1,
+    created_ms  INTEGER NOT NULL
+) STRICT;

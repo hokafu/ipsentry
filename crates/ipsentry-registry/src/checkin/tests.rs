@@ -214,7 +214,7 @@ fn lost_answers_can_be_retried_from_new_addresses_days_later() {
 }
 
 #[test]
-fn a_single_use_of_copied_credentials_is_caught_by_the_next_real_report() {
+fn a_single_use_of_copied_credentials_is_caught_by_the_next_real_checkin() {
     let (mut store, mut beacon) = setup();
     let mut thief = beacon.clone();
     thief.next = crypto::random_secret().unwrap();

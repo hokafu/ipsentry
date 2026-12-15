@@ -39,6 +39,11 @@ impl Store {
         &self.conn
     }
 
+    /// A consistent snapshot for reads that span several queries.
+    pub(crate) fn read(&mut self) -> rusqlite::Result<Transaction<'_>> {
+        self.conn.transaction()
+    }
+
     /// Takes the write lock up front, so what a transaction reads cannot
     /// change before it writes.
     pub(crate) fn write(&mut self) -> rusqlite::Result<Transaction<'_>> {
@@ -55,16 +60,20 @@ impl Store {
         now_ms: i64,
     ) -> Result<String, AddHostError> {
         message::text("name", name)?;
-        let host_id: String = crypto::random_secret()?[..16]
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect();
+        let host_id = hex(&crypto::random_secret()?[..16]);
         self.conn.execute(
             "INSERT INTO hosts (host_id, name, pubkey, chain_cur, chain_rotated_ms, created_ms)
              VALUES (?1, ?2, ?3, ?4, ?5, ?5)",
             params![host_id, name, pubkey, chain_hash, now_ms],
         )?;
         Ok(host_id)
+    }
+
+    /// Drops events older than `before_ms`. Keepers that fall further behind
+    /// than this get `Gone` and fetch the full state instead.
+    pub fn prune_events(&self, before_ms: i64) -> rusqlite::Result<usize> {
+        self.conn
+            .execute("DELETE FROM events WHERE at_ms < ?1", [before_ms])
     }
 
     /// Removes expired entries and returns how many there were.
@@ -125,4 +134,8 @@ pub(crate) fn remove_entry(tx: &Transaction, host_id: &str, now_ms: i64) -> rusq
         )?;
     }
     Ok(())
+}
+
+pub(crate) fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
