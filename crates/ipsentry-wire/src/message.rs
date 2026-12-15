@@ -124,7 +124,7 @@ mod tests {
     }
 
     #[test]
-    fn report_encoding_is_fixed() {
+    fn checkin_encoding_is_fixed() {
         let expected = "ipsentry-checkin-v1\nhttps://ipsentry.example\n01J\n1765500000123\n\
                         203.0.113.7\n22,443\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\
                         __________________________________________8";
