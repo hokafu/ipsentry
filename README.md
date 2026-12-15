@@ -2,15 +2,17 @@
 
 ```text
           .-.
-         (@ @)           ___ ____  ____             _
-          \v/           |_ _|  _ \/ ___|  ___ _ __ | |_ _ __ _   _
-          / \            | || |_) \___ \ / _ \ '_ \| __| '__| | | |
-         /| |\           | ||  __/ ___) |  __/ | | | |_| |  | |_| |
-         '| |'          |___|_|   |____/ \___|_| |_|\__|_|   \__, |
-          | |                                                |___/
-          | |
-         /   \_          remote firewall updater
-  ______/       \~~___
+         (@ @)
+          \v/           .-.            ___ ____  ____             _
+          / \          (@ @)          |_ _|  _ \/ ___|  ___ _ __ | |_ _ __ _   _
+         /| |\          \v/            | || |_) \___ \ / _ \ '_ \| __| '__| | | |
+         '| |'          / \            | ||  __/ ___) |  __/ | | | |_| |  | |_| |
+          | |          /| |\          |___|_|   |____/ \___|_| |_|\__|_|   \__, |
+          | |          '| |'                                               |___/
+         /   \_         | |
+  ______/       \~~___  | |            remote firewall updater
+                       /   \_
+                ______/       \~~___
 
  +--------+ check-in +----------+  poll  +--------+    +-----------+
  | beacon | -------> | registry | <----- | keeper | -> |  plugins  |
@@ -25,8 +27,8 @@
 > protocol will change without notice.
 
 A remote firewall updater: hosts with changing IPs check in, and firewalls
-anywhere update themselves. The mascot is a meerkat: a meerkat group posts a
-sentinel that stands watch and calls out when something approaches.
+anywhere update themselves. The mascots are meerkats: a meerkat group posts sentinels that stand
+watch and call out when something approaches.
 
 - **Beacon** runs on a host with a dynamic IP and checks in on a timer and when
   its IP changes. Check-ins are signed.
